@@ -1,0 +1,57 @@
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(
+Declaration(Class(<http://example.org/AAAA_C>))
+Declaration(Class(<http://example.org/AAAA_M>))
+Declaration(Class(<http://example.org/AAAA_Y1>))
+Declaration(Class(<http://example.org/AAAA_Y2>))
+Declaration(Class(<http://example.org/AAAA_Z>))
+Declaration(ObjectProperty(<http://example.org/AAAA_a>))
+Declaration(ObjectProperty(<http://example.org/AAAA_b>))
+Declaration(ObjectProperty(<http://example.org/AAAA_u>))
+Declaration(ObjectProperty(<http://example.org/AAAA_ui>))
+############################
+#   Object Properties
+############################
+
+# Object Property: <http://example.org/AAAA_a> (<http://example.org/AAAA_a>)
+
+SubObjectPropertyOf(<http://example.org/AAAA_a> <http://example.org/AAAA_u>)
+
+# Object Property: <http://example.org/AAAA_b> (<http://example.org/AAAA_b>)
+
+TransitiveObjectProperty(<http://example.org/AAAA_b>)
+
+# Object Property: <http://example.org/AAAA_u> (<http://example.org/AAAA_u>)
+
+InverseObjectProperties(<http://example.org/AAAA_u> <http://example.org/AAAA_ui>)
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://example.org/AAAA_C> (<http://example.org/AAAA_C>)
+
+EquivalentClasses(<http://example.org/AAAA_C> ObjectSomeValuesFrom(<http://example.org/AAAA_u> <http://example.org/AAAA_Z>))
+
+# Class: <http://example.org/AAAA_M> (<http://example.org/AAAA_M>)
+
+SubClassOf(<http://example.org/AAAA_M> ObjectSomeValuesFrom(<http://example.org/AAAA_a> <http://example.org/AAAA_Y1>))
+
+# Class: <http://example.org/AAAA_Y1> (<http://example.org/AAAA_Y1>)
+
+SubClassOf(<http://example.org/AAAA_Y1> ObjectSomeValuesFrom(<http://example.org/AAAA_b> <http://example.org/AAAA_Y2>))
+
+# Class: <http://example.org/AAAA_Y2> (<http://example.org/AAAA_Y2>)
+
+SubClassOf(<http://example.org/AAAA_Y2> ObjectSomeValuesFrom(<http://example.org/AAAA_b> <http://example.org/AAAA_Z>))
+
+
+SubObjectPropertyOf(ObjectPropertyChain(<http://example.org/AAAA_a> <http://example.org/AAAA_b>) <http://example.org/AAAA_a>)
+)
